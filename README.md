@@ -2,6 +2,9 @@
 
 `dailyfirstword`(HTML·CSS·JS)를 NextJS로 옮긴 버전입니다. 빌더 트랙 3주차 과제.
 
+- **배포 주소:** https://dailyfirstword-next-aphe.vercel.app
+- **저장소:** https://github.com/mynode0625-lab/dailyfirstword-next
+
 ## 실행
 
 ```bash
