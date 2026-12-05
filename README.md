@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 하루첫말 소개 사이트 (NextJS)
 
-## Getting Started
+`dailyfirstword`(HTML·CSS·JS)를 NextJS로 옮긴 버전입니다. 빌더 트랙 3주차 과제.
 
-First, run the development server:
+## 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 구성
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 위치 | 역할 |
+|---|---|
+| `src/app/layout.tsx`, `nav.tsx` | 4개 페이지가 함께 쓰는 상단 메뉴와 맨 아래 |
+| `src/app/page.tsx`, `how/`, `faq/`, `signup/` | 홈, 사용법, 질문, 신청 |
+| `src/app/signup/form.tsx` | 신청 폼 (입력 확인 후 `/api/signup` 호출) |
+| `src/app/api/signup/route.ts` | 신청이 오면 Resend API로 운영자에게 알림 메일 전송 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 환경 변수
 
-## Learn More
+`.env.example`을 `.env.local`로 복사해 값을 채웁니다. Vercel에는 Environment Variables에 같은 이름으로 등록합니다.
 
-To learn more about Next.js, take a look at the following resources:
+- `RESEND_API_KEY`: Resend에서 발급한 키
+- `EMAIL_TO`: 신청 알림을 받을 주소. 도메인 인증 전에는 Resend 가입 메일만 가능합니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 확인
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+npm run build
+```
